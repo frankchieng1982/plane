@@ -65,6 +65,7 @@ class IssueFlatSerializer(BaseSerializer):
             "sequence_id",
             "sort_order",
             "is_draft",
+            "is_escalated",
         ]
 
 
@@ -798,6 +799,7 @@ class IssueSerializer(DynamicBaseSerializer):
             "attachment_count",
             "link_count",
             "is_draft",
+            "is_escalated",
             "archived_at",
         ]
         read_only_fields = fields
@@ -848,6 +850,7 @@ class IssueListDetailSerializer(serializers.Serializer):
             "created_by": instance.created_by_id,
             "updated_by": instance.updated_by_id,
             "is_draft": instance.is_draft,
+            "is_escalated": instance.is_escalated,
             "archived_at": instance.archived_at,
             # Computed fields
             "cycle_id": instance.cycle_id,

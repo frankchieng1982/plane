@@ -75,6 +75,7 @@ export type TBaseIssue = {
   updated_by: string;
 
   is_draft: boolean;
+  is_escalated: boolean;
   is_epic?: boolean;
   is_intake?: boolean;
 };

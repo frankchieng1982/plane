@@ -10,7 +10,7 @@ import { xor } from "lodash-es";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // icons
-import { Paperclip } from "lucide-react";
+import { Paperclip, AlertTriangle } from "lucide-react";
 // i18n
 import { useTranslation } from "@plane/i18n";
 import { LinkIcon, StartDatePropertyIcon, ViewsIcon, DueDatePropertyIcon } from "@plane/propel/icons";
@@ -467,6 +467,29 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
           >
             <LinkIcon className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
             <div className="text-caption-sm-regular">{issue.link_count}</div>
+          </div>
+        </Tooltip>
+      </WithDisplayPropertiesHOC>
+
+      {/* is_escalated */}
+      <WithDisplayPropertiesHOC
+        displayProperties={displayProperties}
+        displayPropertyKey="is_escalated"
+        shouldRenderProperty={(properties) => !!properties.is_escalated && !!issue.is_escalated}
+      >
+        <Tooltip
+          tooltipHeading={t("issue.display.properties.is_escalated")}
+          tooltipContent={t("issue.escalated.tooltip")}
+          isMobile={isMobile}
+          renderByDefault={false}
+        >
+          <div
+            className="flex h-5 flex-shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-sm border-[0.5px] border-warning-1 bg-warning-1/20 px-2.5 py-1 text-warning"
+            onFocus={handleEventPropagation}
+            onClick={handleEventPropagation}
+          >
+            <AlertTriangle className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
+            <div className="text-caption-sm-regular">{t("issue.escalated")}</div>
           </div>
         </Tooltip>
       </WithDisplayPropertiesHOC>

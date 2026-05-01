@@ -165,6 +165,7 @@ class IssueFilterSet(BaseFilterSet):
             "created_at": ["exact", "range"],
             "updated_at": ["exact", "range"],
             "is_draft": ["exact"],
+            "is_escalated": ["exact"],
             "priority": ["exact", "in"],
         }
 
