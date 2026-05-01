@@ -489,7 +489,7 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
             onClick={handleEventPropagation}
           >
             <AlertTriangle className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
-            <div className="text-caption-sm-regular">{t("issue.escalated")}</div>
+            <div className="text-caption-sm-regular">{t("issue.escalated.label")}</div>
           </div>
         </Tooltip>
       </WithDisplayPropertiesHOC>

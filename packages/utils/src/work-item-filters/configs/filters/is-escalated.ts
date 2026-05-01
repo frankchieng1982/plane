@@ -12,8 +12,8 @@ import type { TCreateFilterConfigParams, IFilterIconConfig } from "../../../rich
 import { createFilterConfig, getSingleSelectConfig, createOperatorConfigEntry } from "../../../rich-filters";
 
 const IS_ESCALATED_OPTIONS = [
-  { key: true, label: "Yes" },
-  { key: false, label: "No" },
+  { key: "true", label: "Yes", value: true },
+  { key: "false", label: "No", value: false },
 ];
 
 export type TCreateIsEscalatedFilterParams = TCreateFilterConfigParams & IFilterIconConfig<boolean>;
@@ -22,13 +22,13 @@ export const getIsEscalatedSingleSelectConfig = (
   params: TCreateIsEscalatedFilterParams,
   singleValueOperator: TSupportedOperators
 ) =>
-  getSingleSelectConfig<{ key: boolean; label: string }, boolean, boolean>(
+  getSingleSelectConfig<{ key: string; label: string; value: boolean }, string, boolean>(
     {
       items: IS_ESCALATED_OPTIONS,
-      getId: (item) => String(item.key),
+      getId: (item) => item.key,
       getLabel: (item) => item.label,
       getValue: (item) => item.key,
-      getIconData: (item) => item.key,
+      getIconData: (item) => item.value,
     },
     {
       singleValueOperator,
