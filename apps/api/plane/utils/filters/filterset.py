@@ -144,6 +144,7 @@ class IssueFilterSet(BaseFilterSet):
     created_by_id__in = UUIDInFilter(field_name="created_by_id", lookup_expr="in")
 
     is_archived = filters.BooleanFilter(method="filter_is_archived")
+    is_escalated = filters.BooleanFilter(method="filter_is_escalated")
 
     state_group = filters.CharFilter(field_name="state__group")
     state_group__in = CharInFilter(field_name="state__group", lookup_expr="in")
@@ -165,6 +166,7 @@ class IssueFilterSet(BaseFilterSet):
             "created_at": ["exact", "range"],
             "updated_at": ["exact", "range"],
             "is_draft": ["exact"],
+            "is_escalated": ["exact"],
             "priority": ["exact", "in"],
         }
 
@@ -177,6 +179,16 @@ class IssueFilterSet(BaseFilterSet):
             return Q(archived_at__isnull=False)
         if value in (False, "false", "False", 0, "0"):
             return Q(archived_at__isnull=True)
+        return Q()  # No filter
+
+    def filter_is_escalated(self, queryset, name, value):
+        """
+        Filter by is_escalated field, handling string values from frontend
+        """
+        if value in (True, "true", "True", 1, "1"):
+            return Q(is_escalated=True)
+        if value in (False, "false", "False", 0, "0"):
+            return Q(is_escalated=False)
         return Q()  # No filter
 
     # Filter methods with soft delete exclusion for relations
