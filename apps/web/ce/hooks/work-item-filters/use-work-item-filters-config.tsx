@@ -5,7 +5,7 @@
  */
 
 import { useCallback, useMemo } from "react";
-import { AtSign, Briefcase } from "lucide-react";
+import { AlertTriangle, AtSign, Briefcase } from "lucide-react";
 // plane imports
 import { Logo } from "@plane/propel/emoji-icon-picker";
 import {
@@ -35,11 +35,13 @@ import type {
 } from "@plane/types";
 import { Avatar } from "@plane/ui";
 import {
+  cn,
   getAssigneeFilterConfig,
   getCreatedAtFilterConfig,
   getCreatedByFilterConfig,
   getCycleFilterConfig,
   getFileURL,
+  getIsEscalatedFilterConfig,
   getLabelFilterConfig,
   getMentionFilterConfig,
   getModuleFilterConfig,
@@ -305,6 +307,25 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
     [isFilterEnabled, operatorConfigs]
   );
 
+  // is_escalated filter config
+  const isEscalatedFilterConfig = useMemo(
+    () =>
+      getIsEscalatedFilterConfig<TWorkItemFilterProperty>("is_escalated")({
+        isEnabled: isFilterEnabled("is_escalated"),
+        filterIcon: AlertTriangle,
+        getOptionIcon: (isEscalated) => (
+          <AlertTriangle
+            className={cn("h-3.5 w-3.5 flex-shrink-0", {
+              "text-warning": isEscalated,
+              "text-secondary": !isEscalated,
+            })}
+          />
+        ),
+        ...operatorConfigs,
+      }),
+    [isFilterEnabled, operatorConfigs]
+  );
+
   // start date filter config
   const startDateFilterConfig = useMemo(
     () =>
@@ -369,6 +390,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       stateGroupFilterConfig,
       assigneeFilterConfig,
       priorityFilterConfig,
+      isEscalatedFilterConfig,
       projectFilterConfig,
       mentionFilterConfig,
       labelFilterConfig,
@@ -393,6 +415,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       created_by_id: createdByFilterConfig,
       subscriber_id: subscriberFilterConfig,
       priority: priorityFilterConfig,
+      is_escalated: isEscalatedFilterConfig,
       start_date: startDateFilterConfig,
       target_date: targetDateFilterConfig,
       created_at: createdAtFilterConfig,

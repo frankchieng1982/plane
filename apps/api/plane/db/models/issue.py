@@ -42,6 +42,7 @@ def get_default_properties():
         "estimate": True,
         "created_on": True,
         "updated_on": True,
+        "is_escalated": False,
     }
 
 
@@ -86,6 +87,7 @@ def get_default_display_properties():
         "state": True,
         "sub_issue_count": True,
         "updated_on": True,
+        "is_escalated": False,
     }
 
 
@@ -158,6 +160,7 @@ class Issue(ProjectBaseModel):
     completed_at = models.DateTimeField(null=True)
     archived_at = models.DateField(null=True)
     is_draft = models.BooleanField(default=False)
+    is_escalated = models.BooleanField(default=False)
     external_source = models.CharField(max_length=255, null=True, blank=True)
     external_id = models.CharField(max_length=255, blank=True, null=True)
     type = models.ForeignKey(
@@ -694,6 +697,7 @@ class IssueVersion(ProjectBaseModel):
     completed_at = models.DateTimeField(null=True)
     archived_at = models.DateField(null=True)
     is_draft = models.BooleanField(default=False)
+    is_escalated = models.BooleanField(default=False)
     external_source = models.CharField(max_length=255, null=True, blank=True)
     external_id = models.CharField(max_length=255, blank=True, null=True)
     type = models.UUIDField(blank=True, null=True)
@@ -755,6 +759,7 @@ class IssueVersion(ProjectBaseModel):
                 completed_at=issue.completed_at,
                 archived_at=issue.archived_at,
                 is_draft=issue.is_draft,
+                is_escalated=issue.is_escalated,
                 external_source=issue.external_source,
                 external_id=issue.external_id,
                 type=issue.type_id,

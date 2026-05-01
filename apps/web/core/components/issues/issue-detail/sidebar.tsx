@@ -7,7 +7,8 @@
 import { observer } from "mobx-react";
 // i18n
 import { useTranslation } from "@plane/i18n";
-// ui
+// icons
+import { AlertTriangle } from "lucide-react";
 import {
   CycleIcon,
   StatePropertyIcon,
@@ -21,6 +22,8 @@ import {
   EstimatePropertyIcon,
   ParentPropertyIcon,
 } from "@plane/propel/icons";
+// ui
+import { ToggleSwitch } from "@plane/ui";
 import { cn, getDate, renderFormattedPayloadDate, shouldHighlightIssueDueDate } from "@plane/utils";
 // components
 import { DateDropdown } from "@/components/dropdowns/date";
@@ -257,6 +260,26 @@ export const IssueDetailsSidebar = observer(function IssueDetailsSidebar(props: 
                 issueId={issueId}
                 disabled={!isEditable}
               />
+            </SidebarPropertyListItem>
+
+            <SidebarPropertyListItem icon={AlertTriangle} label={t("issue.display.properties.is_escalated")}>
+              <div
+                className="flex cursor-pointer items-center gap-2"
+                onClick={() => {
+                  if (!isEditable) return;
+                  issueOperations.update(workspaceSlug, projectId, issueId, { is_escalated: !issue.is_escalated });
+                }}
+              >
+                <ToggleSwitch value={issue.is_escalated ?? false} onChange={() => {}} size="sm" disabled={!isEditable} />
+                <span
+                  className={cn("text-body-xs-regular", {
+                    "text-warning": issue.is_escalated,
+                    "text-secondary": !issue.is_escalated,
+                  })}
+                >
+                  {issue.is_escalated ? t("issue.escalated.yes") : t("issue.escalated.no")}
+                </span>
+              </div>
             </SidebarPropertyListItem>
 
             <IssueWorklogProperty
