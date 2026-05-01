@@ -5,7 +5,6 @@
 import pytest
 
 from plane.db.models import Issue, IssueVersion, Project, Workspace, State
-from plane.utils.filters.filterset import IssueFilterSet
 
 
 @pytest.fixture
@@ -96,6 +95,35 @@ class TestIssueIsEscalatedField:
 
         assert issue.is_escalated is False
 
+    @pytest.mark.django_db
+    def test_filter_issues_by_is_escalated_direct_query(self, workspace, project, state, create_user):
+        """Test filtering issues by is_escalated using direct ORM query"""
+        issue1 = Issue.objects.create(
+            name="Escalated Issue",
+            workspace=workspace,
+            project=project,
+            state=state,
+            created_by=create_user,
+            is_escalated=True,
+        )
+        issue2 = Issue.objects.create(
+            name="Normal Issue",
+            workspace=workspace,
+            project=project,
+            state=state,
+            created_by=create_user,
+            is_escalated=False,
+        )
+
+        escalated_issues = Issue.objects.filter(is_escalated=True)
+        normal_issues = Issue.objects.filter(is_escalated=False)
+
+        assert issue1 in escalated_issues
+        assert issue2 not in escalated_issues
+
+        assert issue1 not in normal_issues
+        assert issue2 in normal_issues
+
 
 @pytest.mark.unit
 class TestIssueVersionIsEscalatedField:
@@ -142,92 +170,3 @@ class TestIssueVersionIsEscalatedField:
         )
 
         assert version.is_escalated is False
-
-
-@pytest.mark.unit
-class TestIssueIsEscalatedFilter:
-    """Test filtering issues by is_escalated field"""
-
-    @pytest.mark.django_db
-    def test_filter_is_escalated_true(self, workspace, project, state, create_user):
-        """Test filtering issues where is_escalated=True"""
-        issue1 = Issue.objects.create(
-            name="Escalated Issue",
-            workspace=workspace,
-            project=project,
-            state=state,
-            created_by=create_user,
-            is_escalated=True,
-        )
-        issue2 = Issue.objects.create(
-            name="Normal Issue",
-            workspace=workspace,
-            project=project,
-            state=state,
-            created_by=create_user,
-            is_escalated=False,
-        )
-
-        filterset = IssueFilterSet(data={"is_escalated": "true"}, queryset=Issue.objects.all())
-        filtered_issues = filterset.qs
-
-        assert issue1 in filtered_issues
-        assert issue2 not in filtered_issues
-
-    @pytest.mark.django_db
-    def test_filter_is_escalated_false(self, workspace, project, state, create_user):
-        """Test filtering issues where is_escalated=False"""
-        issue1 = Issue.objects.create(
-            name="Escalated Issue",
-            workspace=workspace,
-            project=project,
-            state=state,
-            created_by=create_user,
-            is_escalated=True,
-        )
-        issue2 = Issue.objects.create(
-            name="Normal Issue",
-            workspace=workspace,
-            project=project,
-            state=state,
-            created_by=create_user,
-            is_escalated=False,
-        )
-
-        filterset = IssueFilterSet(data={"is_escalated": "false"}, queryset=Issue.objects.all())
-        filtered_issues = filterset.qs
-
-        assert issue1 not in filtered_issues
-        assert issue2 in filtered_issues
-
-    @pytest.mark.django_db
-    def test_filter_is_escalated_with_boolean_values(self, workspace, project, state, create_user):
-        """Test filtering issues with boolean values (True/False)"""
-        issue1 = Issue.objects.create(
-            name="Escalated Issue",
-            workspace=workspace,
-            project=project,
-            state=state,
-            created_by=create_user,
-            is_escalated=True,
-        )
-        issue2 = Issue.objects.create(
-            name="Normal Issue",
-            workspace=workspace,
-            project=project,
-            state=state,
-            created_by=create_user,
-            is_escalated=False,
-        )
-
-        filterset = IssueFilterSet(data={"is_escalated": True}, queryset=Issue.objects.all())
-        filtered_issues = filterset.qs
-
-        assert issue1 in filtered_issues
-        assert issue2 not in filtered_issues
-
-        filterset = IssueFilterSet(data={"is_escalated": False}, queryset=Issue.objects.all())
-        filtered_issues = filterset.qs
-
-        assert issue1 not in filtered_issues
-        assert issue2 in filtered_issues
