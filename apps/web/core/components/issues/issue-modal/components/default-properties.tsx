@@ -14,7 +14,7 @@ import { ParentPropertyIcon } from "@plane/propel/icons";
 // types
 import type { ISearchIssueResponse, TIssue } from "@plane/types";
 // ui
-import { CustomMenu } from "@plane/ui";
+import { CustomMenu, ToggleSwitch } from "@plane/ui";
 import { getDate, renderFormattedPayloadDate, getTabIndex } from "@plane/utils";
 // components
 import { CycleDropdown } from "@/components/dropdowns/cycle";
@@ -336,6 +336,22 @@ export const IssueDefaultProperties = observer(function IssueDefaultProperties(p
             projectId={projectId ?? undefined}
             issueId={isDraft ? undefined : id}
           />
+        )}
+      />
+      <Controller
+        control={control}
+        name="is_escalated"
+        render={({ field: { value, onChange } }) => (
+          <div
+            className="flex h-7 cursor-pointer items-center gap-1.5 rounded-sm border-[0.5px] border-strong px-2 py-0.5 text-caption-sm-regular hover:bg-layer-1"
+            onClick={() => {
+              onChange(!value);
+              handleFormChange();
+            }}
+          >
+            <ToggleSwitch value={value ?? false} onChange={() => {}} size="sm" />
+            <span>{t("issue.display.properties.is_escalated")}</span>
+          </div>
         )}
       />
     </div>

@@ -1015,11 +1015,18 @@ export default {
         created_on: "创建于",
         sub_issue: "子工作项",
         work_item_count: "工作项数量",
+        is_escalated: "客户升级",
       },
       extra: {
         show_sub_issues: "显示子工作项",
         show_empty_groups: "显示空组",
       },
+    },
+    escalated: {
+      label: "已升级",
+      tooltip: "此工作项已被客户升级",
+      yes: "是",
+      no: "否",
     },
     layouts: {
       ordered_by_label: "此布局按以下方式排序",

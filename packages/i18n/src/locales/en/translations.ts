@@ -866,11 +866,18 @@ export default {
         created_on: "Created on",
         sub_issue: "Sub-work item",
         work_item_count: "Work item count",
+        is_escalated: "Escalated",
       },
       extra: {
         show_sub_issues: "Show sub-work items",
         show_empty_groups: "Show empty groups",
       },
+    },
+    escalated: {
+      label: "Escalated",
+      tooltip: "This work item has been escalated by the customer",
+      yes: "Yes",
+      no: "No",
     },
     layouts: {
       ordered_by_label: "This layout is ordered by",
